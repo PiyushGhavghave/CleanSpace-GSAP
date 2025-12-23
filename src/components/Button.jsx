@@ -1,6 +1,11 @@
 import React from 'react';
 
-const Button = ({ text = "Let's talk", onClick, className = "" }) => {
+const Button = ({ 
+  text = "Let's talk", 
+  onClick, 
+  className = "", 
+  textHeight = "h-[1.3em]" // Default to single line height
+}) => {
   return (
     <button 
       onClick={onClick}
@@ -10,17 +15,17 @@ const Button = ({ text = "Let's talk", onClick, className = "" }) => {
       {/* 1. BACKGROUND WIPE (Dark Navy -> Brand Blue) */}
       <div className="absolute inset-0 bg-brand-blue translate-x-[-100%] transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0" />
 
-      {/* 2. TEXT SCROLL (Vertical with gap) */}
-      {/* Added z-10 to stay on top of the wipe */}
-      <div className="relative z-10 h-[1.1em] overflow-hidden font-bold text-white text-lg leading-none select-none">
+      {/* 2. TEXT SCROLL */}
+      {/* Dynamic Height for Multi-line support */}
+      <div className={`relative z-10 ${textHeight} overflow-hidden font-bold text-white text-lg leading-tight select-none text-left flex flex-col justify-center`}>
         
         {/* Text 1: Exits UP */}
-        <span className="block transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[150%]">
+        <span className="block transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[150%] whitespace-pre-line">
           {text}
         </span>
         
-        {/* Text 2: Enters from BOTTOM (Starts lower to create gap) */}
-        <span className="block absolute top-0 left-0 translate-y-[150%] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0">
+        {/* Text 2: Enters from BOTTOM */}
+        <span className="block absolute top-0 left-0 translate-y-[150%] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0 whitespace-pre-line">
           {text}
         </span>
 
