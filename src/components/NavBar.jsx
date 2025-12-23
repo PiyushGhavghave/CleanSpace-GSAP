@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 
 const Navbar = () => {
   const [activeMenu, setActiveMenu] = useState(null);
   const [isHoveringNavbar, setIsHoveringNavbar] = useState(false);
+  
+  // Ref to store the timer ID so we can cancel it
+  const timeoutRef = useRef(null);
 
-  // --- DATA: Content for each Dropdown ---
-  // I created placeholder data for all 5 links to maintain the 4-column layout.
+  // --- MENU DATA ---
   const menuData = {
     "Company": [
       { title: "About Us", link: "/assets/image.png" },
@@ -50,16 +52,35 @@ const Navbar = () => {
   // Helper to get current cards, defaults to empty array to prevent errors
   const currentCards = activeMenu ? menuData[activeMenu] || [] : [];
 
+  // --- MOUSE HANDLERS (The Fix) ---
+  
+  // When entering Navbar Item OR Dropdown
+  const handleMouseEnter = (label) => {
+    // 1. Clear any pending close timer (Safety Net)
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    // 2. Open the menu (if a label is provided)
+    if (label) {
+      setActiveMenu(label);
+      setIsHoveringNavbar(true);
+    }
+  };
+
+  // When leaving Navbar Item OR Dropdown
+  const handleMouseLeave = () => {
+    // 1. Don't close immediately. Wait 200ms.
+    timeoutRef.current = setTimeout(() => {
+      setActiveMenu(null);
+      setIsHoveringNavbar(false);
+    }, 100); // 200ms delay gives user time to cross the gap
+  };
+
   return (
     <>
       {/* --- MAIN NAVBAR --- */}
       <nav 
         className="fixed top-6 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-8 max-w-[95%] mx-auto pointer-events-none"
-        onMouseLeave={() => {
-          setActiveMenu(null);
-          setIsHoveringNavbar(false);
-        }}
-        onMouseEnter={() => setIsHoveringNavbar(true)}
       >
         
         {/* LEFT: LOGO */}
@@ -82,15 +103,16 @@ const Navbar = () => {
             <div 
               key={item.label}
               className="relative"
-              onMouseEnter={() => item.hasDropdown && setActiveMenu(item.label)}
+              // Bind the new Safe Handlers
+              onMouseEnter={() => item.hasDropdown && handleMouseEnter(item.label)}
+              onMouseLeave={handleMouseLeave}
             >
               <button 
                 className={`
-                  relative px-5 py-3 rounded-full text-brand-text font-bold text-sm flex items-center gap-2 transition-colors duration-300
+                  relative px-5 py-3 rounded-full text-brand-text font-bold text-sm flex items-center gap-2 transition-all duration-300
                   ${activeMenu === item.label ? 'bg-gray-100' : 'hover:bg-gray-50'}
                 `}
               >
-                {/* ROLLING TEXT ANIMATION */}
                 <div className="relative h-[1.1em] overflow-hidden leading-none flex flex-col items-start group">
                   <span className={`block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${activeMenu === item.label ? '-translate-y-full' : 'group-hover:-translate-y-full'}`}>
                     <span className="block">{item.label}</span>
@@ -98,13 +120,12 @@ const Navbar = () => {
                   </span>
                 </div>
 
-                {/* ROTATING ARROW (All have dropdowns now) */}
                 {item.hasDropdown && (
-                    <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 ${activeMenu === item.label ? 'rotate-180 bg-blue-100 text-brand-blue' : 'bg-gray-100 text-gray-600'}`}>
-                      <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M1 1L5 5L9 1" />
-                      </svg>
-                    </div>
+                  <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 ${activeMenu === item.label ? 'rotate-180 bg-blue-100 text-brand-blue' : 'bg-gray-100 text-gray-600'}`}>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M1 1L5 5L9 1" />
+                    </svg>
+                  </div>
                 )}
               </button>
             </div>
@@ -122,49 +143,42 @@ const Navbar = () => {
         </button>
       </nav>
 
-      {/* --- DYNAMIC DROPDOWN CONTAINER --- */}
+      {/* --- DROPDOWN CONTAINER --- */}
       <div 
         className={`fixed left-1/2 -translate-x-1/2 top-20 z-50 pt-4
           transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
           ${activeMenu && currentCards.length > 0 ? 'opacity-100 translate-y-0 visible pointer-events-auto' : 'opacity-0 -translate-y-4 invisible pointer-events-none'}
         `}
-        onMouseEnter={() => {/* Keep open */}}
-        onMouseLeave={() => setActiveMenu(null)}
+        // CRITICAL: Bind handlers to the dropdown too!
+        // If mouse enters dropdown, cancel the close timer.
+        onMouseEnter={() => handleMouseEnter(activeMenu)} 
+        // If mouse leaves dropdown, start the close timer.
+        onMouseLeave={handleMouseLeave}
       >
         <div className="bg-white p-2 rounded-2xl shadow-2xl border border-gray-100">
-          
-          {/* GRID: 4 Columns */}
           <div className="grid grid-cols-4 gap-2 w-[900px]">
             {currentCards.map((card, index) => (
               <div 
-                key={`${activeMenu}-${index}`} // Unique key forces re-render animation on switch
+                key={`${activeMenu}-${index}`} 
                 className="group relative h-48 rounded-xl overflow-hidden cursor-pointer bg-brand-text"
               >
-                {/* Image */}
                 <img 
                   src="/assets/image.png" 
                   alt={card.title}
                   className="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-50"
                 />
-                
-                {/* Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-text/90 via-transparent to-transparent"></div>
-
-                {/* Icon */}
                 <div className="absolute top-0 right-0 bg-cyan-400 w-10 h-10 flex items-center justify-center rounded-bl-xl z-20 transition-colors group-hover:bg-cyan-300">
                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#001A72" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 17L17 7M17 7H7M17 7V17" />
                    </svg>
                 </div>
-
-                {/* Text */}
                 <div className="absolute bottom-4 left-4 z-20">
                   <h3 className="text-white text-lg font-bold tracking-wide">{card.title}</h3>
                 </div>
               </div>
             ))}
           </div>
-
         </div>
       </div>
     </>
