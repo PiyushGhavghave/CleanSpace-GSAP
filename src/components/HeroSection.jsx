@@ -94,7 +94,7 @@ const HeroSection = ({ setLoading }) => {
             Cleanrooms: From Concept <br />
             to <span className="text-brand-blue">Commercialization.</span>
             {/* TM Symbol */}
-            <span className="text-sm align-top text-brand-text relative top-[-4px] -ml-2">TM</span>
+            <span className="text-base align-top text-brand-text relative top-[-4px] -ml-2">TM</span>
           </h1>
 
           {/* BUTTON COMPONENT */}
