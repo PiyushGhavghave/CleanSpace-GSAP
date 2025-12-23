@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import Button from './Button';
 
 const Navbar = () => {
   const [activeMenu, setActiveMenu] = useState(null);
@@ -127,14 +128,9 @@ const Navbar = () => {
         </div>
 
         {/* RIGHT: CTA BUTTON */}
-        <button className="pointer-events-auto bg-brand-blue text-white pl-6 pr-2 py-2 rounded-full font-bold text-sm shadow-lg hover:bg-blue-700 transition-all flex items-center gap-4 group shrink-0">
-          Let's talk
-          <div className="w-9 h-9 bg-cyan-400 text-brand-text rounded-full flex items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-45">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </div>
-        </button>
+        <div className="pointer-events-auto">
+            <Button text="Let's talk" />
+        </div>
       </nav>
 
       {/* --- DROPDOWN CONTAINER --- */}
