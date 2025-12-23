@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Button from './Button'; // <--- Import the Button Component
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,14 +90,18 @@ const HeroSection = ({ setLoading }) => {
       {/* CONTENT */}
       <div className="relative z-10 w-full flex flex-col items-center pt-32">
         <div ref={textRef} className="opacity-0 flex flex-col items-center text-center mt-6">
-          <h1 className="text-brand-text text-5xl md:text-[5.5rem] font-bold tracking-tight leading-[1.1] mb-10">
+          <h1 className="text-brand-blue-dark text-5xl md:text-[6.5rem] tracking-tight leading-[1.1] mb-10">
             Cleanrooms: From Concept <br />
-            to Commercialization.<span className="text-2xl align-top">TM</span>
+            to <span className="text-brand-blue">Commercialization.</span>
+            {/* TM Symbol */}
+            <span className="text-sm align-top text-brand-text relative top-[-4px] -ml-2">TM</span>
           </h1>
 
-          <button className="pointer-events-auto bg-brand-blue text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:scale-105 transition-transform flex items-center gap-3">
-             The CleanFit guarantee <span className="text-xl">→</span>
-          </button>
+          {/* BUTTON COMPONENT */}
+          <div className="pointer-events-auto">
+             <Button text="The CleanFit guarantee" />
+          </div>
+
         </div>
       </div>
     </div>
