@@ -49,12 +49,9 @@ const Navbar = () => {
     { label: 'Resources', hasDropdown: true },
   ];
 
-  // Helper to get current cards, defaults to empty array to prevent errors
   const currentCards = activeMenu ? menuData[activeMenu] || [] : [];
 
-  // --- MOUSE HANDLERS (The Fix) ---
-  
-  // When entering Navbar Item OR Dropdown
+  // --- MOUSE HANDLERS ---
   const handleMouseEnter = (label) => {
     // 1. Clear any pending close timer (Safety Net)
     if (timeoutRef.current) {
@@ -67,13 +64,11 @@ const Navbar = () => {
     }
   };
 
-  // When leaving Navbar Item OR Dropdown
   const handleMouseLeave = () => {
-    // 1. Don't close immediately. Wait 200ms.
     timeoutRef.current = setTimeout(() => {
       setActiveMenu(null);
       setIsHoveringNavbar(false);
-    }, 100); // 200ms delay gives user time to cross the gap
+    }, 100);
   };
 
   return (
@@ -103,7 +98,6 @@ const Navbar = () => {
             <div 
               key={item.label}
               className="relative"
-              // Bind the new Safe Handlers
               onMouseEnter={() => item.hasDropdown && handleMouseEnter(item.label)}
               onMouseLeave={handleMouseLeave}
             >
@@ -149,10 +143,7 @@ const Navbar = () => {
           transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
           ${activeMenu && currentCards.length > 0 ? 'opacity-100 translate-y-0 visible pointer-events-auto' : 'opacity-0 -translate-y-4 invisible pointer-events-none'}
         `}
-        // CRITICAL: Bind handlers to the dropdown too!
-        // If mouse enters dropdown, cancel the close timer.
         onMouseEnter={() => handleMouseEnter(activeMenu)} 
-        // If mouse leaves dropdown, start the close timer.
         onMouseLeave={handleMouseLeave}
       >
         <div className="bg-white p-2 rounded-2xl shadow-2xl border border-gray-100">
@@ -162,17 +153,46 @@ const Navbar = () => {
                 key={`${activeMenu}-${index}`} 
                 className="group relative h-48 rounded-xl overflow-hidden cursor-pointer bg-brand-text"
               >
+                {/* 1. Background Image (Scales on hover) */}
                 <img 
-                  src="/assets/image.png" 
+                  src={card.link} // Changed to card.link as per your data
                   alt={card.title}
                   className="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-50"
                 />
+                
+                {/* 2. Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-text/90 via-transparent to-transparent"></div>
-                <div className="absolute top-0 right-0 bg-cyan-400 w-10 h-10 flex items-center justify-center rounded-bl-xl z-20 transition-colors group-hover:bg-cyan-300">
-                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#001A72" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M7 17L17 7M17 7H7M17 7V17" />
-                   </svg>
+
+                {/* 3. ARROW CONTAINER (Top Right) */}
+                <div className="absolute top-0 right-0 bg-cyan-400 w-10 h-10 flex items-center justify-center rounded-bl-xl z-20 transition-colors group-hover:bg-cyan-300 overflow-hidden">
+                            
+                   {/* Wrapper */}
+                   <div className="relative w-5 h-5">
+                            
+                     {/* ARROW 1: Default (Exits Top-Right) */}
+                     {/* Changed: translate-x-full -> translate-x-[180%] (Moves further away) */}
+                     {/* Changed: duration-300 -> duration-500 (Smoother for longer distance) */}
+                     {/* Changed: ease -> cubic-bezier(0.19,1,0.22,1) (Snappy) */}
+                     <svg 
+                        className="absolute inset-0 w-full h-full text-brand-text transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-[180%] group-hover:-translate-y-[180%]"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+                      >
+                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+                     </svg>
+                            
+                     {/* ARROW 2: Hidden (Enters from Bottom-Left) */}
+                     {/* Changed: Start position to -180% to maintain the gap */}
+                     <svg 
+                        className="absolute inset-0 w-full h-full text-brand-text -translate-x-[180%] translate-y-[180%] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-0 group-hover:translate-y-0"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+                      >
+                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+                     </svg>
+                            
+                   </div>
                 </div>
+
+                {/* 4. Bottom Text */}
                 <div className="absolute bottom-4 left-4 z-20">
                   <h3 className="text-white text-lg font-bold tracking-wide">{card.title}</h3>
                 </div>
