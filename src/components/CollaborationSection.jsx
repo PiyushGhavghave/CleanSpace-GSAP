@@ -105,7 +105,7 @@ const CollaborationSection = () => {
       {/* CARD 1: VIDEO (Top of stack initially) */}
       <div 
         ref={card1Ref} 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[80vw] md:w-[80vw] aspect-video rounded-3xl overflow-hidden shadow-2xl border-[6px] border-white"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[80vw] md:w-[80vw] aspect-video rounded-3xl overflow-hidden shadow-2xl"
       >
         <video 
           className="w-full h-full object-cover"
@@ -117,7 +117,7 @@ const CollaborationSection = () => {
       {/* CARD 2 */}
       <div 
         ref={card2Ref} 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 w-[80vw] md:w-[60vw] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-[6px] border-white"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 w-[80vw] md:w-[60vw] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl"
       >
         <img 
           src="assets/stack_image2.png" 
@@ -129,7 +129,7 @@ const CollaborationSection = () => {
       {/* CARD 3 */}
       <div 
         ref={card3Ref} 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[80vw] md:w-[60vw] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-[6px] border-white"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[80vw] md:w-[60vw] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl"
       >
         <img 
           src="assets/stack_image3.png" 
@@ -141,7 +141,7 @@ const CollaborationSection = () => {
       {/* CARD 4 */}
       <div 
         ref={card4Ref} 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[80vw] md:w-[60vw] aspect-video rounded-3xl overflow-hidden shadow-2xl border-[6px] border-white"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[80vw] md:w-[60vw] aspect-video rounded-3xl overflow-hidden shadow-2xl"
       >
         <img 
           src="assets/stack_image4.png" 
