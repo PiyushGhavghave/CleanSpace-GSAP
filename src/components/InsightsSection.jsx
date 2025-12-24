@@ -74,7 +74,7 @@ const InsightsSection = () => {
   );
 
   return (
-    <div ref={containerRef} className="relative w-full bg-brand-bg py-32 px-6">
+    <div ref={containerRef} className="relative w-full bg-brand-bg py-24 px-6">
       
       <div className="max-w-[1300px] mx-auto">
         
