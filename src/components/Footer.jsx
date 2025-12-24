@@ -14,8 +14,8 @@ const Footer = () => {
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between gap-16 md:gap-8">
         
         {/* LEFT COLUMN: Headline */}
-        <div className="w-full md:w-[35%]">
-          <h2 className="text-5xl md:text-[4rem] leading-[1.1] tracking-tight">
+        <div className="w-full md:w-[40%]">
+          <h2 className="text-4xl md:text-[4rem] leading-[1.1] tracking-tight">
             Designing and <br />
             building tomorrow's <br />
             facilities, <span className="text-[#00C2FF]">today.</span>
@@ -23,13 +23,13 @@ const Footer = () => {
         </div>
 
         {/* RIGHT COLUMN: Links Grid */}
-        <div className="w-full md:w-[60%] grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
+        <div className="w-full md:w-auto flex-1 flex flex-wrap justify-between gap-6">
           
           {/* COLUMN 1: General + Social */}
           <div className="flex flex-col gap-10">
             <div>
               <h4 className="text-[#00C2FF] font-bold text-sm tracking-widest uppercase mb-6">General</h4>
-              <ul className="flex flex-col gap-4 text-base font-medium">
+              <ul className="flex flex-col gap-4 text-base font-bold">
                 <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Home</a></li>
                 <li><a href="/" className="hover:text-[#00C2FF] transition-colors">About</a></li>
                 <li><a href="/" className="hover:text-[#00C2FF] transition-colors">News</a></li>
@@ -38,7 +38,7 @@ const Footer = () => {
             </div>
             <div>
                <h4 className="text-[#00C2FF] font-bold text-sm tracking-widest uppercase mb-6">Social</h4>
-               <ul className="flex flex-col gap-4 text-base font-medium">
+               <ul className="flex flex-col gap-4 text-base font-bold">
                 <li><a href="/" className="hover:text-[#00C2FF] transition-colors">LinkedIn</a></li>
                 <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Instagram</a></li>
               </ul>
@@ -48,7 +48,7 @@ const Footer = () => {
           {/* COLUMN 2: Company */}
           <div>
             <h4 className="text-[#00C2FF] font-bold text-sm tracking-widest uppercase mb-6">Company</h4>
-            <ul className="flex flex-col gap-4 text-base font-medium">
+            <ul className="flex flex-col gap-4 text-base font-bold">
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">About Us</a></li>
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Regional Team</a></li>
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Executive Leadership</a></li>
@@ -60,7 +60,7 @@ const Footer = () => {
           {/* COLUMN 3: Solutions */}
           <div>
             <h4 className="text-[#00C2FF] font-bold text-sm tracking-widest uppercase mb-6">Solutions</h4>
-            <ul className="flex flex-col gap-4 text-base font-medium">
+            <ul className="flex flex-col gap-4 text-base font-bold">
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Clean Spaces</a></li>
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Clean Rooms</a></li>
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Cold Rooms</a></li>
@@ -72,7 +72,7 @@ const Footer = () => {
           {/* COLUMN 4: Industries */}
           <div>
             <h4 className="text-[#00C2FF] font-bold text-sm tracking-widest uppercase mb-6">Industries</h4>
-            <ul className="flex flex-col gap-4 text-base font-medium">
+            <ul className="flex flex-col gap-4 text-base font-bold">
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Pharmaceutical & Biotech</a></li>
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Aerospace</a></li>
               <li><a href="/" className="hover:text-[#00C2FF] transition-colors">Animal Health</a></li>
