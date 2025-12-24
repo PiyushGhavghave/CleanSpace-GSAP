@@ -76,7 +76,7 @@ const InsightsSection = () => {
   return (
     <div ref={containerRef} className="relative w-full bg-brand-bg py-32 px-6">
       
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-[1300px] mx-auto">
         
         {/* --- HEADER ROW --- */}
         <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-10">
