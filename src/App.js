@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Navbar from './components/NavBar';
 import HeroSection from './components/HeroSection';
 import ContinuitySection from './components/ContinuitySection';
+import CollaborationSection from './components/CollaborationSection';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -20,6 +21,8 @@ function App() {
       <HeroSection setLoading={setIsLoading} />
 
       <ContinuitySection />
+
+      <CollaborationSection />
       
       {/* Next Section Placeholder */}
       <div className="h-screen bg-brand-bg flex items-center justify-center relative z-10">
