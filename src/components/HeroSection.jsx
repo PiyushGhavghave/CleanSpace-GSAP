@@ -105,7 +105,7 @@ const HeroSection = ({ setLoading }) => {
               <video
                 ref={video2Ref}
                 className="absolute w-full h-full object-contain opacity-0 mix-blend-multiply"
-                src="/assets/blueprint-reveal.mp4"
+                src="/assets/cleanspace_home_certainty_mobile_v2 (1).mp4"
                 muted playsInline preload="auto"
               />
             </div>
