@@ -11,6 +11,7 @@ const HeroSection = ({ setLoading }) => {
   const video1Ref = useRef(null);
   const video2Ref = useRef(null);
   const textRef = useRef(null);
+  const certaintyContentRef = useRef(null);
   
   const [videoReady, setVideoReady] = useState(false);
 
@@ -61,6 +62,21 @@ const HeroSection = ({ setLoading }) => {
       { currentTime: v2.duration || 3, duration: 1, ease: "none" }, 
       0.01 // Start just after the cut
     );
+
+    // 3. Certainty Section Animation (Bounce Up + Fade In)
+    // We target .children so Title, Paragraph, and Button animate sequentially
+    gsap.from(certaintyContentRef.current.children, {
+      y: 50,                  // Start 50px lower
+      opacity: 0,             // Start invisible
+      duration: 1,            // Animation speed
+      stagger: 0.2,           // Delay between elements
+      ease: "back.out(1.7)",  // The "Bounce" effect (overshoots slightly then settles)
+      scrollTrigger: {
+        trigger: certaintyContentRef.current,
+        start: "top 75%",     // Trigger when section is in view
+        toggleActions: "play none none reverse"
+      }
+    });
 
   }, { dependencies: [videoReady] });
 
@@ -117,7 +133,7 @@ const HeroSection = ({ setLoading }) => {
 
       {/* 4. CERTAINTY SECTION: Appears naturally after the 300vh scroll ends */}
       <div className="relative w-full py-6 flex flex-col items-center justify-center">
-        <div className="flex flex-col items-center text-center px-6 max-w-4xl mx-auto">
+        <div ref={certaintyContentRef} className="flex flex-col items-center text-center px-6 max-w-4xl mx-auto">
           <h2 className="text-5xl md:text-[5rem] tracking-tight leading-[1.1] mb-8">
             <span className="text-brand-blue-dark">Designed to Deliver</span> <br />
             <span className="text-brand-blue">Certainty</span>
