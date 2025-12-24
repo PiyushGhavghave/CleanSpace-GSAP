@@ -36,12 +36,15 @@ const HeroSection = ({ setLoading }) => {
     // 2. SCROLL LOGIC
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: "body",
-        start: "top top", // Start immediately on scroll
-        end: "+=300%",
-        scrub: 0, // Instant reaction, no lag
+        trigger: containerRef.current, // <--- Change to containerRef
+        start: "top top",
+        end: "bottom bottom", // Matches the height of the container
+        scrub: 0, 
       },
     });
+
+    // 0. Fade out Text (Before video scrubs)
+    tl.to(textRef.current, { opacity: 0, duration: 0.5 }, 0);
 
     // --- THE FIX: INSTANT CUT ---
     // At the very start of the timeline (position 0):
@@ -62,48 +65,77 @@ const HeroSection = ({ setLoading }) => {
   }, { dependencies: [videoReady] });
 
   return (
-    <div ref={containerRef} className="relative w-full h-[300vh] bg-brand-bg">
-      
-      {/* BACKGROUND VIDEOS */}
-      <div className="fixed inset-0 w-full h-screen z-0 top-28 flex items-center justify-center pointer-events-none mix-blend-multiply">
-        <div className="relative w-[90%] max-w-[1400px] aspect-video">
+    <div className="w-full bg-brand-bg">
+
+      <div ref={containerRef} className="relative w-full h-[300vh]">
+        
+        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center">
           
+          {/* BACKGROUND VIDEOS */}
+          {/* Changed 'fixed' to 'absolute' because it's inside the sticky wrapper */}
+          <div className="absolute inset-0 w-full h-screen z-0 top-28 flex items-center justify-center pointer-events-none mix-blend-multiply">
+            <div className="relative w-[90%] max-w-[1400px] aspect-video">
+              
           {/* VIDEO 1: Construction (Visible at start) */}
-          <video
-            ref={video1Ref}
-            onLoadedData={handleVideoLoad}
-            className="absolute w-full h-full object-contain mix-blend-multiply" 
-            src="/assets/housebuild.mp4" 
-            muted playsInline preload="auto"
-          />
+              <video
+                ref={video1Ref}
+                onLoadedData={handleVideoLoad}
+                className="absolute w-full h-full object-contain mix-blend-multiply" 
+                src="/assets/housebuild.mp4" 
+                muted playsInline preload="auto"
+              />
 
           {/* VIDEO 2: Blueprint (Hidden at start) */}
-          <video
-            ref={video2Ref}
-            className="absolute w-full h-full object-contain opacity-0 mix-blend-multiply"
-            src="/assets/blueprint-reveal.mp4"
-            muted playsInline preload="auto"
-          />
-        </div>
-      </div>
+              <video
+                ref={video2Ref}
+                className="absolute w-full h-full object-contain opacity-0 mix-blend-multiply"
+                src="/assets/blueprint-reveal.mp4"
+                muted playsInline preload="auto"
+              />
+            </div>
+          </div>
 
-      {/* CONTENT */}
-      <div className="relative z-10 w-full flex flex-col items-center pt-32">
-        <div ref={textRef} className="opacity-0 flex flex-col items-center text-center mt-6">
-          <h1 className="text-brand-blue-dark text-5xl md:text-[6.5rem] tracking-tight leading-[1.1] mb-10">
-            Cleanrooms: From Concept <br />
-            to <span className="text-brand-blue">Commercialization.</span>
+          {/* CONTENT */}
+          <div className="relative z-10 w-full flex flex-col items-center pt-32">
+            <div ref={textRef} className="opacity-0 flex flex-col items-center text-center mt-6">
+              <h1 className="text-brand-blue-dark text-5xl md:text-[6.5rem] tracking-tight leading-[1.1] mb-10">
+                Cleanrooms: From Concept <br />
+                to <span className="text-brand-blue">Commercialization.</span>
             {/* TM Symbol */}
-            <span className="text-base align-top text-brand-text relative top-[-4px] -ml-2">TM</span>
-          </h1>
+                <span className="text-base align-top text-brand-text relative top-[-4px] -ml-2">TM</span>
+              </h1>
 
           {/* BUTTON COMPONENT */}
-          <div className="pointer-events-auto">
-             <Button text="The CleanFit guarantee" />
+              <div className="pointer-events-auto">
+                <Button text="The CleanFit guarantee" />
+              </div>
+            </div>
           </div>
 
         </div>
       </div>
+
+      {/* 4. CERTAINTY SECTION: Appears naturally after the 300vh scroll ends */}
+      <div className="relative w-full py-32 flex flex-col items-center justify-center">
+        <div className="flex flex-col items-center text-center px-6 max-w-4xl mx-auto">
+          <h2 className="text-5xl md:text-[5rem] font-bold tracking-tight leading-[1.1] mb-8">
+            <span className="text-[#001A72]">Designed to Deliver</span> <br />
+            <span className="text-[#0047FF]">Certainty</span>
+          </h2>
+          <p className="text-[#5A6B89] text-lg md:text-2xl font-medium leading-relaxed max-w-3xl mb-12">
+            With a tailored CleanFit plan (and its “design to deliver” approach), your clean space is certain be the most reliable and advanced, with the costs certain to come in as planned.
+          </p>
+          <div className="pointer-events-auto">
+            {/* Using the multi-line props for Button */}
+            <Button 
+              text={`Experience the \n Certainty of CleanFit`} 
+              textHeight="h-[2.6em]" 
+              className="pl-8 pr-2 py-3"
+            />
+          </div>
+        </div>
+      </div>
+
     </div>
   );
 };
