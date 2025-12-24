@@ -8,17 +8,17 @@ gsap.registerPlugin(ScrollTrigger);
 const RoomTypesSection = () => {
   const containerRef = useRef(null);
   const titleRef = useRef(null);
-  const cardsRef = useRef([]);
+  const cardTextRefs = useRef([]); // <--- Changed to track text wrappers
 
   useGSAP(() => {
-    // 1. Title Animation (Fade Up)
+    // 1. Title Animation (Bounce Up + Fade In)
     gsap.fromTo(titleRef.current,
       { y: 50, opacity: 0 },
       {
         y: 0, 
         opacity: 1, 
-        duration: 0.8, 
-        ease: "power3.out",
+        duration: 1, 
+        ease: "back.out(1.7)", // <--- Added Bounce Effect
         scrollTrigger: {
           trigger: titleRef.current,
           start: "top 80%",
@@ -26,40 +26,47 @@ const RoomTypesSection = () => {
       }
     );
 
-    // 2. Cards Animation (Stagger Up)
-    gsap.fromTo(cardsRef.current,
-      { y: 80, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 70%",
+    // 2. Card Text Animation (Individual triggers for each card's text)
+    // We loop through each text group and animate its children (Title & Desc)
+    cardTextRefs.current.forEach((textGroup, index) => {
+      if (!textGroup) return;
+      
+      gsap.fromTo(textGroup.children, 
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.1, // Slight delay between Title and Description
+          ease: "back.out(1.7)", // <--- Added Bounce Effect
+          scrollTrigger: {
+            trigger: textGroup, // Triggers when the text itself appears
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+          }
         }
-      }
-    );
+      );
+    });
+
   }, { scope: containerRef });
 
   const rooms = [
     {
       title: "Clean Rooms",
       desc: "Learn more about our clean \n room expertise.",
-      image: "/assets/image.png", // Replace with your Clean Room 3D image
+      image: "/assets/clean_rooms.png", // Replace with your Clean Room 3D image
       color: "from-[#001A72] to-[#0028a3]" // Subtle gradient
     },
     {
       title: "Cold Rooms",
       desc: "Learn more about our cold \n room expertise.",
-      image: "/assets/image.png", // Replace with your Cold Room 3D image
+      image: "/assets/cold_rooms.png", // Replace with your Cold Room 3D image
       color: "from-[#001A72] to-[#0028a3]"
     },
     {
       title: "Dry Rooms",
       desc: "Learn more about our dry \n room expertise.",
-      image: "/assets/image.png", // Replace with your Dry Room 3D image
+      image: "/assets/dry_rooms.png", // Replace with your Dry Room 3D image
       color: "from-[#001A72] to-[#0028a3]"
     }
   ];
@@ -81,12 +88,15 @@ const RoomTypesSection = () => {
         {rooms.map((room, index) => (
           <div 
             key={index}
-            ref={el => cardsRef.current[index] = el}
+
             className={`group relative w-full h-[220px] md:h-[300px] rounded-[2rem] overflow-hidden flex items-center justify-between px-8 md:px-16 bg-gradient-to-r ${room.color} shadow-2xl transition-all hover:shadow-3xl cursor-pointer`}
           >
             
-            {/* TEXT CONTENT */}
-            <div className="relative z-10 flex flex-col items-start gap-6">
+            {/* TEXT CONTENT - Ref attached here to animate ONLY text */}
+            <div 
+              ref={el => cardTextRefs.current[index] = el} 
+              className="relative z-10 flex flex-col items-start gap-6"
+            >
               <h3 className="text-white text-4xl md:text-5xl font-medium tracking-tight">
                 {room.title}
               </h3>
@@ -97,11 +107,11 @@ const RoomTypesSection = () => {
 
             {/* 3D IMAGE (Right Side) */}
             {/* Hover Effect: Scales DOWN (scale-90) */}
-            <div className="absolute right-0 bottom-[-50px] md:right-[-50px] w-[50%] md:w-[45%] h-full flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-90">
+            <div className="absolute right-0  md:right-[-50px] w-[50%] md:w-65%] h-full scale-125 flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-100">
               <img 
                 src={room.image} 
                 alt={room.title}
-                className="w-full h-full object-contain drop-shadow-2xl"
+                className="w-full h-full object-cover drop-shadow-2xl"
               />
             </div>
 
