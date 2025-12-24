@@ -67,7 +67,7 @@ const HeroSection = ({ setLoading }) => {
   return (
     <div className="w-full bg-brand-bg">
 
-      <div ref={containerRef} className="relative w-full h-[300vh]">
+      <div ref={containerRef} className="relative w-full h-[200vh]">
         
         <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center mix-blend-multiply">
           
@@ -116,11 +116,11 @@ const HeroSection = ({ setLoading }) => {
       </div>
 
       {/* 4. CERTAINTY SECTION: Appears naturally after the 300vh scroll ends */}
-      <div className="relative w-full py-32 flex flex-col items-center justify-center">
+      <div className="relative w-full py-6 flex flex-col items-center justify-center">
         <div className="flex flex-col items-center text-center px-6 max-w-4xl mx-auto">
-          <h2 className="text-5xl md:text-[5rem] font-bold tracking-tight leading-[1.1] mb-8">
-            <span className="text-[#001A72]">Designed to Deliver</span> <br />
-            <span className="text-[#0047FF]">Certainty</span>
+          <h2 className="text-5xl md:text-[5rem] tracking-tight leading-[1.1] mb-8">
+            <span className="text-brand-blue-dark">Designed to Deliver</span> <br />
+            <span className="text-brand-blue">Certainty</span>
           </h2>
           <p className="text-[#5A6B89] text-lg md:text-2xl font-medium leading-relaxed max-w-3xl mb-12">
             With a tailored CleanFit plan (and its “design to deliver” approach), your clean space is certain be the most reliable and advanced, with the costs certain to come in as planned.
