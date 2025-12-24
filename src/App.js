@@ -7,6 +7,7 @@ import RoomTypesSection from './components/RoomTypesSection';
 import ProcessSection from './components/ProcessSection';
 import InsightsSection from './components/InsightsSection';
 import CTASection from './components/CTASection';
+import Footer from './components/Footer';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -35,11 +36,8 @@ function App() {
       <InsightsSection />
 
       <CTASection />
-      
-      {/* Next Section Placeholder */}
-      <div className="h-screen bg-brand-bg flex items-center justify-center relative z-10">
-         <p className="text-brand-text opacity-50">Next section starts here...</p>
-      </div>
+
+      <Footer />
 
     </div>
   );
