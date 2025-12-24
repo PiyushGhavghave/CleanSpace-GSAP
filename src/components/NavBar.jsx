@@ -3,7 +3,6 @@ import Button from './Button';
 
 const Navbar = () => {
   const [activeMenu, setActiveMenu] = useState(null);
-  const [isHoveringNavbar, setIsHoveringNavbar] = useState(false);
   
   // Ref to store the timer ID so we can cancel it
   const timeoutRef = useRef(null);
@@ -61,14 +60,12 @@ const Navbar = () => {
     // 2. Open the menu (if a label is provided)
     if (label) {
       setActiveMenu(label);
-      setIsHoveringNavbar(true);
     }
   };
 
   const handleMouseLeave = () => {
     timeoutRef.current = setTimeout(() => {
       setActiveMenu(null);
-      setIsHoveringNavbar(false);
     }, 100);
   };
 
