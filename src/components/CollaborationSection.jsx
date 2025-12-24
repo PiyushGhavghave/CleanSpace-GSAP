@@ -79,13 +79,13 @@ const CollaborationSection = () => {
   }, { scope: containerRef });
 
   return (
-    <div ref={containerRef} className="relative w-full h-screen bg-[#Eef2f6] overflow-hidden flex items-center justify-center">
+    <div ref={containerRef} className="relative w-full h-screen bg-brand-bg overflow-hidden flex items-center justify-center">
       
       {/* 1. CENTER TEXT CONTENT */}
       <div ref={textRef} className="relative z-0 flex flex-col items-center text-center px-6 max-w-4xl mx-auto">
-        <h2 className="text-5xl md:text-[5rem] font-bold tracking-tight leading-[1.1] mb-8">
-          <span className="text-[#001A72]">Designed to Deliver</span> <br />
-          <span className="text-[#0047FF]">Collaboration</span>
+        <h2 className="text-5xl md:text-[5rem] tracking-tight leading-[1.1] mb-8">
+          <span className="text-brand-blue-dark">Designed to Deliver</span> <br />
+          <span className="text-brand-blue">Collaboration</span>
         </h2>
         <p className="text-[#5A6B89] text-lg md:text-2xl font-medium leading-relaxed max-w-2xl mb-12">
           An easy-to-access and share CleanFit plan removes any distinction between external and internal resources – we’re one team, with one goal, and a clear window into progress.
