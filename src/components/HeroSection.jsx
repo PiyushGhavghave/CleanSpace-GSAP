@@ -69,11 +69,11 @@ const HeroSection = ({ setLoading }) => {
 
       <div ref={containerRef} className="relative w-full h-[300vh]">
         
-        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center">
+        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center mix-blend-multiply">
           
           {/* BACKGROUND VIDEOS */}
           {/* Changed 'fixed' to 'absolute' because it's inside the sticky wrapper */}
-          <div className="absolute inset-0 w-full h-screen z-0 top-28 flex items-center justify-center pointer-events-none mix-blend-multiply">
+          <div className="absolute inset-0 w-full h-screen z-0 top-28 flex items-center justify-center pointer-events-none">
             <div className="relative w-[90%] max-w-[1400px] aspect-video">
               
           {/* VIDEO 1: Construction (Visible at start) */}
