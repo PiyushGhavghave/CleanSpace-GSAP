@@ -4,7 +4,8 @@ const Button = ({
   text = "Let's talk", 
   onClick, 
   className = "", 
-  textHeight = "h-[1.3em]" // Default to single line height
+  textHeight = "h-[1.3em]", // Default to single line height
+  isBGWhite = false
 }) => {
   return (
     <button 
@@ -17,7 +18,7 @@ const Button = ({
 
       {/* 2. TEXT SCROLL */}
       {/* Dynamic Height for Multi-line support */}
-      <div className={`relative z-10 ${textHeight} overflow-hidden font-bold text-white text-lg leading-tight select-none text-left flex flex-col justify-center`}>
+      <div className={`relative z-10 ${textHeight} overflow-hidden font-bold ${isBGWhite ? "text-brand-text group-hover:text-white" : "text-white"} text-lg leading-tight select-none text-left flex flex-col justify-center`}>
         
         {/* Text 1: Exits UP */}
         <span className="block transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[150%] whitespace-pre-line">
