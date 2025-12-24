@@ -57,8 +57,7 @@ const ProcessSection = () => {
         {/* Button */}
         <div className="pointer-events-auto shadow-xl rounded-full">
           <Button 
-            text="Learn more" 
-            className="pl-8 pr-2 py-3"
+            text="Learn more"
           />
         </div>
 

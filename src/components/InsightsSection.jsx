@@ -112,7 +112,7 @@ const InsightsSection = () => {
           {insights.map((item, index) => (
             <div 
               key={index}
-              className="group/card flex flex-col bg-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer h-full"
+              className="group/card flex flex-col bg-white rounded-[1rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer h-full"
             >
             
               {/* Image Top */}
@@ -125,7 +125,7 @@ const InsightsSection = () => {
               </div>
         
               {/* Content */}
-              <div className="flex flex-col flex-grow p-8">
+              <div className="flex flex-col flex-grow p-6">
                 <h3 className="text-brand-blue-dark text-3xl leading-tight mb-4">
                   {item.title}
                 </h3>
@@ -137,7 +137,7 @@ const InsightsSection = () => {
                 <div className="mt-auto shadow-md rounded-full">
                    <Button 
                       text="Read more" 
-                      className="w-full py-2" // Full width to match design
+                      className="w-full" // Full width to match design
                    />
                 </div>
               </div>
