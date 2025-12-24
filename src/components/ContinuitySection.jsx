@@ -27,7 +27,7 @@ const ContinuitySection = () => {
   }, { scope: containerRef });
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-screen bg-brand-bg flex items-center justify-center py-24 overflow-hidden">
+    <div ref={containerRef} className="relative w-full  bg-brand-bg flex items-center justify-center overflow-hidden">
       
       <div className="w-full max-w-[1400px] px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         
