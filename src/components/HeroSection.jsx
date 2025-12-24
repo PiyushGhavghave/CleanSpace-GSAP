@@ -65,7 +65,7 @@ const HeroSection = ({ setLoading }) => {
     <div ref={containerRef} className="relative w-full h-[300vh] bg-brand-bg">
       
       {/* BACKGROUND VIDEOS */}
-      <div className="fixed inset-0 w-full h-screen z-0 flex items-center justify-center pointer-events-none mix-blend-multiply">
+      <div className="fixed inset-0 w-full h-screen z-0 top-28 flex items-center justify-center pointer-events-none mix-blend-multiply">
         <div className="relative w-[90%] max-w-[1400px] aspect-video">
           
           {/* VIDEO 1: Construction (Visible at start) */}
