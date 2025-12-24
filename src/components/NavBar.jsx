@@ -73,11 +73,11 @@ const Navbar = () => {
     <>
       {/* --- MAIN NAVBAR --- */}
       <nav 
-        className="fixed top-6 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-8 max-w-[95%] mx-auto pointer-events-none"
+        className="fixed max-w-full top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 py-1 md:px-8 md:py-2 mx-auto pointer-events-none bg-white/40 backdrop-blur-md transition-all duration-300"
       >
         
         {/* LEFT: LOGO */}
-        <div className="pointer-events-auto cursor-pointer flex items-center gap-3">
+        <div className="pointer-events-auto cursor-pointer flex items-center gap-3 ml-16">
           <div className="w-10 h-10 bg-brand-text rounded-full flex items-center justify-center text-white shrink-0">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -125,7 +125,7 @@ const Navbar = () => {
         </div>
 
         {/* RIGHT: CTA BUTTON */}
-        <div className="pointer-events-auto">
+        <div className="pointer-events-auto mr-16">
             <Button text="Let's talk" />
         </div>
       </nav>
