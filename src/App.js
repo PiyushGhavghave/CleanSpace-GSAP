@@ -5,6 +5,7 @@ import ContinuitySection from './components/ContinuitySection';
 import CollaborationSection from './components/CollaborationSection';
 import RoomTypesSection from './components/RoomTypesSection';
 import ProcessSection from './components/ProcessSection';
+import InsightsSection from './components/InsightsSection';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -29,6 +30,8 @@ function App() {
       <RoomTypesSection />
 
       <ProcessSection />
+
+      <InsightsSection />
       
       {/* Next Section Placeholder */}
       <div className="h-screen bg-brand-bg flex items-center justify-center relative z-10">
